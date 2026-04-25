@@ -1,0 +1,40 @@
+/*
+ * Copyright the Onde authors.
+ * Licensed under the Apache License, Version 2.0.
+ */
+package io.onde.cli;
+
+import org.junit.jupiter.api.Test;
+import picocli.CommandLine;
+
+import java.io.PrintWriter;
+import java.io.StringWriter;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+class OndeCliTest {
+
+    @Test
+    void versionFlagPrintsExpectedString() {
+        StringWriter out = new StringWriter();
+        CommandLine cmd = OndeCli.buildCommandLine();
+        cmd.setOut(new PrintWriter(out));
+        int exit = cmd.execute("--version");
+        assertEquals(0, exit);
+        assertTrue(out.toString().contains("onde-cli v0.1.0 — no commands implemented yet"),
+                "actual output: " + out);
+    }
+
+    @Test
+    void helpFlagShowsUsage() {
+        StringWriter out = new StringWriter();
+        CommandLine cmd = OndeCli.buildCommandLine();
+        cmd.setOut(new PrintWriter(out));
+        int exit = cmd.execute("--help");
+        assertEquals(0, exit);
+        String text = out.toString();
+        assertTrue(text.contains("Usage:"), "actual output: " + text);
+        assertTrue(text.contains("onde"), "actual output: " + text);
+    }
+}

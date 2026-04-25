@@ -1,0 +1,7 @@
+# io.onde.cli.spi.OndeSubcommand implementations discovered by ServiceLoader
+# and attached as picocli subcommands by io.onde.cli.OndeCli.
+#
+# One fully-qualified class name per line. Lines starting with '#' are
+# ignored. Subcommand jars on the classpath that ship their own copy of
+# this descriptor are merged into the shaded artifact by the shade
+# plugin's ServicesResourceTransformer.
