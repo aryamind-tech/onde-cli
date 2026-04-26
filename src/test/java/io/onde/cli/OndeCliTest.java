@@ -4,14 +4,13 @@
  */
 package io.onde.cli;
 
-import org.junit.jupiter.api.Test;
-import picocli.CommandLine;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.PrintWriter;
 import java.io.StringWriter;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import org.junit.jupiter.api.Test;
+import picocli.CommandLine;
 
 class OndeCliTest {
 
@@ -22,7 +21,8 @@ class OndeCliTest {
         cmd.setOut(new PrintWriter(out));
         int exit = cmd.execute("--version");
         assertEquals(0, exit);
-        assertTrue(out.toString().contains("onde-cli v0.1.0 — no commands implemented yet"),
+        assertTrue(
+                out.toString().contains("onde-cli v0.1.0 — no commands implemented yet"),
                 "actual output: " + out);
     }
 

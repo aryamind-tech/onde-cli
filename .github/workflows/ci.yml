@@ -27,7 +27,7 @@ jobs:
           cache: 'maven'
 
       - name: Build and verify
-        run: mvn --batch-mode --no-transfer-progress clean verify
+        run: mvn --batch-mode --no-transfer-progress spotless:check checkstyle:check clean verify
 
       - name: Smoke test built binary
         run: |
