@@ -5,3 +5,4 @@
 # ignored. Subcommand jars on the classpath that ship their own copy of
 # this descriptor are merged into the shaded artifact by the shade
 # plugin's ServicesResourceTransformer.
+io.onde.cli.tag.TagSubcommand

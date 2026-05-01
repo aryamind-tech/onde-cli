@@ -31,7 +31,7 @@ public final class OndeCli implements Runnable {
         System.exit(buildCommandLine().execute(args));
     }
 
-    static CommandLine buildCommandLine() {
+    public static CommandLine buildCommandLine() {
         CommandLine cmd = new CommandLine(new OndeCli());
         ServiceLoader.load(OndeSubcommand.class).forEach(sub -> cmd.addSubcommand(sub.command()));
         return cmd;

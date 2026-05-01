@@ -47,6 +47,8 @@
         <!-- Library versions. -->
         <picocli.version>4.7.6</picocli.version>
         <junit.version>5.11.3</junit.version>
+        <assertj.version>3.26.3</assertj.version>
+        <onde-core.version>0.1.0-SNAPSHOT</onde-core.version>
 
         <!-- Plugin versions. -->
         <maven-compiler-plugin.version>3.13.0</maven-compiler-plugin.version>
@@ -80,9 +82,25 @@
             <version>${picocli.version}</version>
         </dependency>
 
+        <!-- Onde core types — ProducerContext, OndeTag, TagRegistry,
+             KeyManager. Pulls RocksDB, protobuf-java, BouncyCastle
+             transitively, all of which the tag subcommand needs to open
+             a tags chain and load the signing key. -->
+        <dependency>
+            <groupId>io.onde</groupId>
+            <artifactId>onde-core</artifactId>
+            <version>${onde-core.version}</version>
+        </dependency>
+
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.assertj</groupId>
+            <artifactId>assertj-core</artifactId>
+            <version>${assertj.version}</version>
             <scope>test</scope>
         </dependency>
     </dependencies>
