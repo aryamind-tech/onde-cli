@@ -48,7 +48,7 @@
         <picocli.version>4.7.6</picocli.version>
         <junit.version>5.11.3</junit.version>
         <assertj.version>3.26.3</assertj.version>
-        <onde-core.version>0.1.0-SNAPSHOT</onde-core.version>
+        <onde-protocol.version>0.1.0-SNAPSHOT</onde-protocol.version>
 
         <!-- Versions kept in sync with onde-parent so the migration proto
              generated locally is wire-compatible with the server. -->
@@ -104,8 +104,18 @@
              a tags chain and load the signing key. -->
         <dependency>
             <groupId>io.onde</groupId>
-            <artifactId>onde-core</artifactId>
-            <version>${onde-core.version}</version>
+            <artifactId>onde-protocol</artifactId>
+            <version>${onde-protocol.version}</version>
+        </dependency>
+
+        <!-- Carry-over license-boundary violation per audit D2-CRIT-1 /
+             SPEC_DECISIONS.md D20: CLI commands wrap server-side
+             ProducerContext + KeyManager + registries. Follow-up
+             refactor will extract interfaces to onde-protocol. -->
+        <dependency>
+            <groupId>io.onde</groupId>
+            <artifactId>store-server</artifactId>
+            <version>0.1.0-SNAPSHOT</version>
         </dependency>
 
         <!-- gRPC + protobuf for the migrate subcommand (T15, prompt 04.05).

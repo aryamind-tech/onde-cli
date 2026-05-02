@@ -7,9 +7,9 @@ package io.onde.cli.tag;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import io.onde.cli.OndeCli;
-import io.onde.core.crypto.KeyManager;
-import io.onde.core.event.OndeEvent;
-import io.onde.core.producer.ProducerContext;
+import io.onde.store.crypto.KeyManager;
+import io.onde.protocol.event.OndeEvent;
+import io.onde.store.producer.ProducerContext;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.io.StringWriter;
