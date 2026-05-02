@@ -1,5 +1,10 @@
 # onde-cli
 
+
+## Status
+
+v1 launch. Apache 2.0 (open). Operator CLI.
+
 The operator command-line interface for [Onde](https://github.com/onde/onde) —
 the cryptographic event store.
 
