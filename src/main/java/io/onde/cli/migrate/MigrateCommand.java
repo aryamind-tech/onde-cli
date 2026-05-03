@@ -33,8 +33,8 @@ import picocli.CommandLine.Spec;
  * <p>The single subcommand {@code producer} starts a migration on the source node. The CLI:
  *
  * <ol>
- *   <li>Resolves {@code --from} and {@code --to} node-ids via etcd at
- *       {@code /onde/cluster/nodes/{nodeId}}.
+ *   <li>Resolves {@code --from} and {@code --to} node-ids via etcd at {@code
+ *       /onde/cluster/nodes/{nodeId}}.
  *   <li>Opens a gRPC stream to the source's {@code Migrate} endpoint.
  *   <li>Prints each {@link MigrationProgress} state transition until the stream completes.
  * </ol>
@@ -180,8 +180,7 @@ public final class MigrateCommand implements Runnable {
                     err.println("error: migration FAILED: " + last.getDetail());
                     return 3;
                 }
-                err.println(
-                        "error: migration ended in unexpected state " + last.getState());
+                err.println("error: migration ended in unexpected state " + last.getState());
                 return 5;
             } finally {
                 channel.shutdownNow();

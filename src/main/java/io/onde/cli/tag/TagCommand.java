@@ -4,11 +4,11 @@
  */
 package io.onde.cli.tag;
 
-import io.onde.store.crypto.KeyManager;
 import io.onde.protocol.event.EventHash;
-import io.onde.store.producer.ProducerContext;
 import io.onde.protocol.tag.OndeTag;
 import io.onde.protocol.tag.TagAlreadyExistsException;
+import io.onde.store.crypto.KeyManager;
+import io.onde.store.producer.ProducerContext;
 import io.onde.store.tag.TagRegistry;
 import java.io.IOException;
 import java.io.PrintWriter;
