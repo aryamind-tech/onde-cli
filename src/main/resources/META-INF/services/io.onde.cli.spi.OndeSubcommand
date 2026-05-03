@@ -7,3 +7,4 @@
 # plugin's ServicesResourceTransformer.
 io.onde.cli.tag.TagSubcommand
 io.onde.cli.migrate.MigrateSubcommand
+io.onde.cli.witness.WitnessSubcommand
