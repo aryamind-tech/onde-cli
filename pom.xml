@@ -103,7 +103,7 @@
              transitively, all of which the tag subcommand needs to open
              a tags chain and load the signing key. -->
         <dependency>
-            <groupId>io.onde</groupId>
+            <groupId>ma.aryamind.onde</groupId>
             <artifactId>onde-protocol</artifactId>
             <version>${onde-protocol.version}</version>
         </dependency>
