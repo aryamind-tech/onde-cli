@@ -23,6 +23,61 @@ POSIX shell stub prepended so it runs directly on Linux and macOS. On Windows, r
 > registry or signed tar archive). The public GitHub repo exists for SCM and customer
 > reference; it is not the official distribution channel.
 
+## Installation
+
+`onde-cli` is proprietary software shipped to licensed customers through three channels
+(per Onde technical spec §10.2.1 / D55). Pick the channel that matches your deployment
+profile; D55.2 records the recommended channel per customer profile.
+
+### Container-embedded (recommended for cluster operators)
+
+If you run Onde Witness or Onde Store via the official container images, `onde-cli` is
+already included at `/opt/onde/bin/onde-cli.jar`:
+
+```bash
+kubectl exec my-onde-witness -- java -jar /opt/onde/bin/onde-cli.jar verify proof.owp
+```
+
+No separate installation. This is the path of least friction when shell access to the
+running container is available.
+
+### Standalone jar (recommended for audit workstations and air-gapped sites)
+
+Your delivery package includes `cli/onde-cli-{version}.jar` plus a detached PGP signature.
+Verify the signature against the Aryamind release key before installing — anti-fraud
+evidence infrastructure customers should verify their tooling integrity (D55.3):
+
+```bash
+gpg --verify cli/onde-cli-0.1.0.jar.asc cli/onde-cli-0.1.0.jar
+sudo mkdir -p /usr/local/lib/onde
+sudo cp cli/onde-cli-0.1.0.jar /usr/local/lib/onde/onde-cli.jar
+sudo tee /usr/local/bin/onde > /dev/null <<'EOF'
+#!/usr/bin/env bash
+exec java -jar /usr/local/lib/onde/onde-cli.jar "$@"
+EOF
+sudo chmod +x /usr/local/bin/onde
+onde --version
+```
+
+The Aryamind release key fingerprint and import instructions are in the delivery package's
+`SIGNING_KEY.txt` (see also Onde technical spec §10.4).
+
+Suitable for audit workstations, jump / bastion hosts, multi-region operators, and
+air-gapped environments where shell access to the running container is intentionally
+restricted.
+
+### Customer-internal Maven (advanced)
+
+If your organisation operates a private Maven repository (Nexus, Artifactory, GitHub
+Packages with authentication), you may publish `onde-cli` internally from the artefacts in
+your delivery package. Aryamind does not manage this; consult your internal Maven
+repository administrator.
+
+> **Not Maven Central.** `onde-cli` is NOT published to Maven Central — the §10.3
+> "no Maven Central for proprietary artefacts" rule applies. The open-source `onde-verify`
+> CLI is published to Maven Central separately for verification of `.owp` files; it is the
+> open counterpart to operator-side `onde-cli`.
+
 ## What this is
 
 `onde-cli` is operator tooling — the commands an SRE or DBA runs while operating an Onde
