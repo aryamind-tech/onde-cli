@@ -16,3 +16,4 @@ io.onde.cli.cluster.ClusterSubcommand
 io.onde.cli.anchor.AnchorSubcommand
 io.onde.cli.nonexistence.NonExistenceSubcommand
 io.onde.cli.key.KeySubcommand
+io.onde.cli.evidence.EvidencePackageSubcommand
