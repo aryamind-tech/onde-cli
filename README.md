@@ -88,6 +88,51 @@ onde rotate-key   --producer=payment-service --new-key=new.pem
 onde compare      --source=src.owp --target=tgt.owp --report=report.json
 ```
 
+## Evidence package bundling
+
+For investigations, audits, or legal handoffs that need to convey multiple `.owp`
+proofs as a single forensic-grade artefact with chain-of-custody metadata,
+`onde evidence-package` bundles the proofs into a flat ZIP:
+
+```sh
+onde evidence-package \
+    --output investigation_2026_q1.zip \
+    --proofs claim_jan.owp,claim_feb.owp,claim_mar.owp \
+    --case-reference INV-2026-0042 \
+    --custodian "Acme Corp Internal Audit" \
+    --include-public-keys
+```
+
+Output layout (deliberately a flat ZIP, never an opaque container — the original
+`.owp` files must always be extractable and independently verifiable with the open
+[`onde-verify`](https://github.com/aryamind-tech/onde-verify) tool):
+
+```
+manifest.json                  chain-of-custody metadata (case ref, custodian, per-file hashes)
+chain_of_custody.txt           same content as manifest.json, human-readable
+evidence_summary.html          combined HTML evidence summary across all proofs
+evidence_summary.pdf           same content as PDF
+verify_instructions.md         step-by-step recipe for an independent verifier
+proofs/<basename>.owp          each input .owp file, byte-identical to input
+public_keys/<fingerprint>.pem  extracted producer keys (when --include-public-keys)
+manifest.sig                   optional ECDSA signature of manifest.json (see below)
+```
+
+Optional **custodian signing** — when supplied, signs `manifest.json` with the
+custodian's key (software via `--custodian-signing-key=<pkcs8.pem>` or hardware via
+`--pkcs11-library` + `--pkcs11-slot` + `--pkcs11-alias` + `--pin-env`, wired through
+the D52 `Pkcs11EventSigner`). The two flags are mutually exclusive.
+
+Verification by an independent party (no Onde infrastructure required):
+
+```sh
+unzip investigation_2026_q1.zip -d evidence/
+cd evidence/
+for f in proofs/*.owp; do onde-verify "$f"; done
+# optional: verify the manifest signature
+openssl dgst -sha256 -verify <custodian.pub.pem> -signature manifest.sig manifest.json
+```
+
 ## Documentation
 
 The Witness operator guide is consolidated in
