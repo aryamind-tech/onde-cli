@@ -13,3 +13,4 @@ io.onde.cli.query.QuerySubcommand
 io.onde.cli.trust.TrustSubcommand
 io.onde.cli.rotate.RotateNodeKeySubcommand
 io.onde.cli.cluster.ClusterSubcommand
+io.onde.cli.anchor.AnchorSubcommand
