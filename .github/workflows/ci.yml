@@ -6,6 +6,12 @@ on:
   pull_request:
     branches: [ main ]
 
+permissions:
+  contents: read
+  # Required so dependency resolution against
+  # maven.pkg.github.com/aryamind-tech/* succeeds via GITHUB_TOKEN.
+  packages: read
+
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
@@ -25,8 +31,17 @@ jobs:
           java-version: '21'
           distribution: 'temurin'
           cache: 'maven'
+          # Bind GITHUB_ACTOR / GITHUB_TOKEN against the github-packages
+          # server-id used by the <repositories> entry in pom.xml so the
+          # onde-protocol snapshot resolves from GitHub Packages.
+          server-id: github-packages
+          server-username: GITHUB_ACTOR
+          server-password: GITHUB_TOKEN
 
       - name: Build and verify
+        env:
+          GITHUB_ACTOR: ${{ github.actor }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: mvn --batch-mode --no-transfer-progress spotless:check checkstyle:check clean verify
 
       - name: Smoke test built binary

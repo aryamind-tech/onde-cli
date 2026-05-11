@@ -72,6 +72,20 @@
         <os-maven-plugin.version>1.7.1</os-maven-plugin.version>
     </properties>
 
+    <!--
+      GitHub Packages mirror for the upstream onde-protocol snapshot.
+      Auth supplied by the consuming CI workflow's settings.xml
+      (server-id = `github-packages`, GITHUB_TOKEN). LAUNCH.01 Phase 2.
+    -->
+    <repositories>
+        <repository>
+            <id>github-onde-protocol</id>
+            <url>https://maven.pkg.github.com/aryamind-tech/onde-protocol</url>
+            <snapshots><enabled>true</enabled></snapshots>
+            <releases><enabled>true</enabled></releases>
+        </repository>
+    </repositories>
+
     <dependencyManagement>
         <dependencies>
             <dependency>
