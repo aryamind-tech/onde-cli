@@ -84,6 +84,19 @@
             <snapshots><enabled>true</enabled></snapshots>
             <releases><enabled>true</enabled></releases>
         </repository>
+        <!--
+          store-server lives in the aryamind-tech/onde-store repo. The CLI
+          carries a pre-existing license-boundary violation (audit
+          D2-CRIT-1) where it depends on store-server; until that is
+          refactored out we must resolve it from the onde-store GitHub
+          Packages endpoint.
+        -->
+        <repository>
+            <id>github-onde-store</id>
+            <url>https://maven.pkg.github.com/aryamind-tech/onde-store</url>
+            <snapshots><enabled>true</enabled></snapshots>
+            <releases><enabled>true</enabled></releases>
+        </repository>
     </repositories>
 
     <dependencyManagement>
