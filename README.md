@@ -1,3 +1,8 @@
+> ⚠️ **DECOMMISSIONED 2026-05-15.** Onde was retired as a product line; its
+> architectural ideas and byte-identity cross-implementation harness were
+> carried forward into [CarveTrace](https://github.com/aryamind-tech/carvetrace).
+> This repo is preserved read-only for git-archaeology. No new work.
+
 # Onde CLI
 
 Operator command-line tooling for Onde Witness and Onde Store deployments. Tag, trust,

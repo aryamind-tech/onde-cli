@@ -255,7 +255,7 @@ class NonExistenceCommandTest {
     void realFixtureSmoke() throws Exception {
         Path fixture =
                 Path.of(
-                        "/home/othman/projects/onde-verify-python/tests/corpus/valid/"
+                        "~/projects/onde-verify-python/tests/corpus/valid/"
                                 + "V03-witness-demo-events-1-to-25.owp");
         if (!Files.isRegularFile(fixture)) {
             // Fixture not available in this environment — skip without failing the suite.
